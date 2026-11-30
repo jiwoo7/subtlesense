@@ -1,0 +1,4 @@
+- [ ] Complete the tier comparison and add a feature-parity test.
+- [ ] Restrict direct waitlist writes and safely render submitted text in emails.
+- [ ] Fix zoom, structured data, and share-image dimensions.
+- [ ] Run tests, scans, and desktop/mobile verification; commit.
