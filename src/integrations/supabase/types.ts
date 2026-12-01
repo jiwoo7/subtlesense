@@ -29,6 +29,7 @@ export type Database = {
           upload_type: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           accuracy?: number
           ai_advice?: string | null
@@ -68,6 +69,7 @@ export type Database = {
           session_id: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           feedback_text: string
@@ -103,6 +105,7 @@ export type Database = {
           session_id: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           content: string
           created_at?: string
@@ -146,6 +149,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           created_at?: string
@@ -190,6 +194,7 @@ export type Database = {
           referral_code: string
           referred_by_code: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -220,18 +225,20 @@ export type Database = {
           date: string | null
           session_count: number | null
         }
+        ComputedFields: never
         Relationships: []
       }
       waitlist_stats: {
         Row: {
           total: number | null
         }
+        ComputedFields: never
         Relationships: []
       }
     }
     Functions: {
       get_public_counts: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           members: number
           readings_week: number
