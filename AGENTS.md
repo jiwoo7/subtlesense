@@ -1,0 +1,1 @@
+- Keep homepage FAQs in one shared landing-page component mounted once per responsive layout, so the visible copy and placement stay consistent across screen sizes.

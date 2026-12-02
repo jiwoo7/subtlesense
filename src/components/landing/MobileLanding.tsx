@@ -3,11 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { ArrowUpRight, ChevronRight } from "lucide-react";
 import logoUrl from "@/assets/subtle-sense-logo.png";
 import MobileStickyCTA from "@/components/landing/MobileStickyCTA";
-import type { User } from "@supabase/supabase-js";
-
-interface Props {
-  currentUser: User | null;
-}
+import FaqSection from "@/components/landing/FaqSection";
 
 const fade = (delay = 0) => ({
   initial: { opacity: 0, y: 10 },
@@ -28,7 +24,7 @@ const READINGS = [
   { label: "Hope", pct: 71 },
 ];
 
-const MobileLanding = ({ currentUser }: Props) => {
+const MobileLanding = () => {
   const navigate = useNavigate();
   
 
@@ -50,15 +46,6 @@ const MobileLanding = ({ currentUser }: Props) => {
           <img src={logoUrl} alt="Subtle Sense" width={22} height={22} className="w-[22px] h-[22px] object-contain" />
           <span className="text-[10px] tracking-[0.4em] uppercase text-foreground/80 font-light">Subtle Sense</span>
         </button>
-        {currentUser ? (
-          <button onClick={() => navigate("/dashboard")} className="text-[10px] tracking-[0.24em] uppercase text-foreground/55 hover:text-foreground transition-colors">
-            Insights
-          </button>
-        ) : (
-          <button onClick={() => navigate("/auth")} className="text-[10px] tracking-[0.24em] uppercase text-foreground/55 hover:text-foreground transition-colors">
-            Sign in
-          </button>
-        )}
       </motion.header>
 
       <div className="gold-hairline mt-6 opacity-60" />
@@ -66,7 +53,7 @@ const MobileLanding = ({ currentUser }: Props) => {
       {/* Hero */}
       <section className="pt-14 pb-12">
         <motion.p {...fade(0.05)} className="eyebrow text-[9px] tracking-[0.42em] text-primary/80 mb-7">
-          Est. 2026 · Emotional Intelligence
+          Est. 2025 · Emotional Intelligence
         </motion.p>
 
         <motion.h1 {...fade(0.12)} className="editorial-heading text-[3.05rem] leading-[0.94] text-foreground">
@@ -215,6 +202,8 @@ const MobileLanding = ({ currentUser }: Props) => {
         </div>
       </section>
 
+      <FaqSection />
+
       {/* Closing invitation */}
       <section className="pt-6 pb-4 text-center">
         <div className="gold-hairline mb-10 opacity-60" />
@@ -236,7 +225,7 @@ const MobileLanding = ({ currentUser }: Props) => {
         </p>
 
         <p className="mt-8 text-[10px] tracking-[0.32em] uppercase text-muted-foreground/70">
-          Est. 2026 · Subtle Sense
+          Est. 2025 · Subtle Sense
         </p>
         <p className="mt-3 text-[9px] tracking-[0.24em] uppercase text-muted-foreground/50">
           © {new Date().getFullYear()} Subtle Sense · All rights reserved

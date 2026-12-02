@@ -1,3 +1,6 @@
+- [ ] Remove duplicate homepage sections and reconcile desktop/mobile navigation.
+- [ ] Align privacy, accuracy, and founding-year copy; add the homepage FAQ and matching structured data.
+- [ ] Verify homepage SEO metadata, robots, sitemap, and desktop/mobile rendering; run checks and commit.
 - [ ] Complete the tier comparison and add a feature-parity test.
 - [ ] Restrict direct waitlist writes and safely render submitted text in emails.
 - [ ] Fix zoom, structured data, and share-image dimensions.

@@ -9,6 +9,7 @@ import ShareResults from "@/components/ShareResults";
 import ThemePickerButton from "@/components/ThemePickerButton";
 import MindToolsSection from "@/components/landing/MindToolsSection";
 import MobileLanding from "@/components/landing/MobileLanding";
+import FaqSection from "@/components/landing/FaqSection";
 import ValidationSection from "@/components/landing/ValidationSection";
 import logoUrl from "@/assets/subtle-sense-logo.png";
 
@@ -95,7 +96,7 @@ const Landing = () => {
     {
       icon: Shield,
       title: "Privacy First",
-      description: "Your data stays secure. We analyze locally and never share your emotions",
+      description: "Encrypted in transit, analyzed in real time, and immediately discarded — never stored or used for training",
       tone: "primary" as const,
     },
     {
@@ -108,7 +109,7 @@ const Landing = () => {
 
   const stats = [
     { value: "20", label: "Emotions Detected" },
-    { value: "95%", label: "Peak Accuracy" },
+    { value: "89%", label: "Peak Accuracy" },
     { value: "<8s", label: "Response time" },
     { value: "Deep", label: "AI Analysis" }
   ];
@@ -120,10 +121,10 @@ const Landing = () => {
 
   return (
     <div className="min-h-screen relative overflow-x-hidden sm:overflow-hidden">
-      <Seo title={"Subtle Sense — AI reading of what you didn't say"} description={"A 60-second AI reading of your spoken, felt and unsaid emotions. Journalling, mindful tools and a quiet companion — free to try, no signup needed."} path="/" />
+      <Seo title={"Subtle Sense — 60-Second AI Emotion & Micro-Expression Detector"} description={"Discover your spoken, felt, and suppressed emotions in 60 seconds using AI webcam and voice tone analysis. Free, private, no signup required."} path="/" />
       <AnimatedBackground />
       
-      <MobileLanding currentUser={currentUser} />
+      <MobileLanding />
 
       <div className="relative z-10 hidden sm:block">
         {/* ============ HEADER ============ */}
@@ -468,6 +469,8 @@ const Landing = () => {
             <FounderNote />
           </Suspense>
         </div>
+
+        <FaqSection />
 
         {/* ============ FOOTER ============ */}
         <footer className="container mx-auto px-8 lg:px-12 py-16 border-t border-border/60">
