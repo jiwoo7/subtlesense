@@ -1,1 +1,2 @@
 - Keep homepage FAQs in one shared landing-page component mounted once per responsive layout, so the visible copy and placement stay consistent across screen sizes.
+- Keep the post-analysis reveal in one shared component used by landing, dashboard, and demo flows, so all readers see the same result-driven Spoken → Felt → Unsaid sequence.

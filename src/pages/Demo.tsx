@@ -1,9 +1,11 @@
+import { useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowLeft, Play } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useNavigate } from "react-router-dom";
 import AnimatedBackground from "@/components/AnimatedBackground";
 import RealAnalysisDashboard from "@/components/RealAnalysisDashboard";
+import AnalysisReveal from "@/components/AnalysisReveal";
 import type { AnalysisResult } from "@/types/emotions";
 import Seo from "@/components/Seo";
 
@@ -68,6 +70,7 @@ const DEMO_ANALYSIS: AnalysisResult = {
 
 const Demo = () => {
   const navigate = useNavigate();
+  const [showFullReading, setShowFullReading] = useState(false);
 
   return (
     <div className="min-h-screen relative overflow-hidden">
@@ -123,17 +126,18 @@ const Demo = () => {
               </p>
             </motion.div>
 
-            {/* Sample Analysis Dashboard */}
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.3 }}
-            >
-              <RealAnalysisDashboard 
-                isAnalyzed={true} 
-                analysisResult={DEMO_ANALYSIS} 
-              />
-            </motion.div>
+            {/* Sample card sequence, followed by the full reading */}
+            {!showFullReading ? (
+              <AnalysisReveal analysisResult={DEMO_ANALYSIS} onOpenFullReading={() => setShowFullReading(true)} />
+            ) : (
+              <motion.div
+                initial={{ opacity: 0, y: 30 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.3 }}
+              >
+                <RealAnalysisDashboard isAnalyzed={true} analysisResult={DEMO_ANALYSIS} />
+              </motion.div>
+            )}
 
             {/* CTA */}
             <motion.div

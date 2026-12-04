@@ -12,7 +12,7 @@ interface AnalysisRevealProps {
 
 type EmotionOption = Array<{ key: keyof AnalysisResult; label: string }>;
 
-interface RevealLayer {
+export interface RevealLayer {
   name: "Spoken" | "Felt" | "Unsaid";
   note: string;
   signal: string;
@@ -39,44 +39,46 @@ const shortInsight = (insight: string | undefined) => {
   return `${cleanInsight.slice(0, 237).trimEnd()}…`;
 };
 
+export const buildRevealLayers = (analysisResult: AnalysisResult): RevealLayer[] => {
+  const spoken = strongestSignal(SURFACE_EMOTIONS, analysisResult);
+  const felt = strongestSignal(HIDDEN_EMOTIONS, analysisResult);
+  const unsaid = strongestSignal(SUPPRESSED_EMOTIONS, analysisResult);
+
+  return [
+    {
+      name: "Spoken",
+      note: "What reached the surface",
+      signal: spoken.name,
+      score: spoken.score,
+      copy: `The strongest visible signal in this moment was ${spoken.name.toLowerCase()} — a cue to notice, not a conclusion.`,
+      icon: Eye,
+    },
+    {
+      name: "Felt",
+      note: "What moved underneath",
+      signal: felt.name,
+      score: felt.score,
+      copy: `Beneath the spoken layer, ${felt.name.toLowerCase()} registered as the strongest undercurrent in this reading.`,
+      icon: Orbit,
+    },
+    {
+      name: "Unsaid",
+      note: "What may have stayed held",
+      signal: unsaid.name,
+      score: unsaid.score,
+      copy: shortInsight(analysisResult.deepInsight),
+      icon: Sparkles,
+    },
+  ];
+};
+
 const AnalysisReveal = ({ analysisResult, onOpenFullReading }: AnalysisRevealProps) => {
   const prefersReducedMotion = useReducedMotion();
   const [activeStep, setActiveStep] = useState(0);
   const [isRevealed, setIsRevealed] = useState(false);
   const [visibleCharacters, setVisibleCharacters] = useState(0);
 
-  const layers = useMemo<RevealLayer[]>(() => {
-    const spoken = strongestSignal(SURFACE_EMOTIONS, analysisResult);
-    const felt = strongestSignal(HIDDEN_EMOTIONS, analysisResult);
-    const unsaid = strongestSignal(SUPPRESSED_EMOTIONS, analysisResult);
-
-    return [
-      {
-        name: "Spoken",
-        note: "What reached the surface",
-        signal: spoken.name,
-        score: spoken.score,
-        copy: `The strongest visible signal in this moment was ${spoken.name.toLowerCase()} — a cue to notice, not a conclusion.`,
-        icon: Eye,
-      },
-      {
-        name: "Felt",
-        note: "What moved underneath",
-        signal: felt.name,
-        score: felt.score,
-        copy: `Beneath the spoken layer, ${felt.name.toLowerCase()} registered as the strongest undercurrent in this reading.`,
-        icon: Orbit,
-      },
-      {
-        name: "Unsaid",
-        note: "What may have stayed held",
-        signal: unsaid.name,
-        score: unsaid.score,
-        copy: shortInsight(analysisResult.deepInsight),
-        icon: Sparkles,
-      },
-    ];
-  }, [analysisResult]);
+  const layers = useMemo(() => buildRevealLayers(analysisResult), [analysisResult]);
 
   const activeLayer = layers[activeStep];
 

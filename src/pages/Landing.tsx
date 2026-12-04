@@ -5,6 +5,7 @@ import { Brain, Shield, Zap, Users, BarChart3, History, LogOut, Linkedin } from 
 import { useNavigate } from "react-router-dom";
 import AnimatedBackground from "@/components/AnimatedBackground";
 import RealAnalysisDashboard from "@/components/RealAnalysisDashboard";
+import AnalysisReveal from "@/components/AnalysisReveal";
 import ShareResults from "@/components/ShareResults";
 import ThemePickerButton from "@/components/ThemePickerButton";
 import MindToolsSection from "@/components/landing/MindToolsSection";
@@ -44,6 +45,7 @@ const Landing = () => {
   const [isAnalyzed, setIsAnalyzed] = useState(false);
   const [isAnalyzing, setIsAnalyzing] = useState(false);
   const [analysisResult, setAnalysisResult] = useState<AnalysisResult | null>(null);
+  const [showFullReading, setShowFullReading] = useState(false);
   const [currentUser, setCurrentUser] = useState<User | null>(null);
 
   useEffect(() => {
@@ -68,12 +70,14 @@ const Landing = () => {
     setIsAnalyzing(true);
     setIsAnalyzed(false);
     setAnalysisResult(null);
+    setShowFullReading(false);
   };
 
   const handleAnalysisComplete = (result: AnalysisResult) => {
     setAnalysisResult(result);
     setIsAnalyzed(true);
     setIsAnalyzing(false);
+    setShowFullReading(false);
   };
 
   const handleAnalysisError = () => {
@@ -371,10 +375,12 @@ const Landing = () => {
                 </div>
               </div>
 
-              {isAnalyzed ? (
-                <RealAnalysisDashboard isAnalyzed={isAnalyzed} analysisResult={analysisResult} />
+              {isAnalyzed && analysisResult && !showFullReading ? (
+                <AnalysisReveal analysisResult={analysisResult} onOpenFullReading={() => setShowFullReading(true)} />
               ) : (
-                <aside className="hidden lg:flex flex-col justify-between border border-border/50 bg-transparent backdrop-blur-[2px] p-8 animate-editorial-in">
+                isAnalyzed ? (
+                  <RealAnalysisDashboard isAnalyzed={isAnalyzed} analysisResult={analysisResult} />
+                ) : <aside className="hidden lg:flex flex-col justify-between border border-border/50 bg-transparent backdrop-blur-[2px] p-8 animate-editorial-in">
                   <div>
                     <p className="eyebrow mb-6">Chapter II · ii — The Reading</p>
                     <h3 className="editorial-heading text-3xl leading-tight text-foreground">
@@ -412,7 +418,7 @@ const Landing = () => {
 
 
 
-            {isMounted && isAnalyzed && (
+            {isMounted && isAnalyzed && showFullReading && (
               <div className="grid sm:grid-cols-2 gap-4 mt-8 max-w-6xl mx-auto">
                 <Suspense fallback={<div className="border border-border/60 p-5" />}>
                   <ExitPoll isVisible={true} onDismiss={() => {}} />

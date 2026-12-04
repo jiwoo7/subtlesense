@@ -7,6 +7,7 @@ import AnimatedBackground from "@/components/AnimatedBackground";
 import DashboardHeader from "@/components/DashboardHeader";
 import MediaUploadZone from "@/components/MediaUploadZone";
 import RealAnalysisDashboard from "@/components/RealAnalysisDashboard";
+import AnalysisReveal from "@/components/AnalysisReveal";
 import SessionHistory from "@/components/SessionHistory";
 import EmotionTimeline from "@/components/EmotionTimeline";
 import MoodBoard from "@/components/MoodBoard";
@@ -28,6 +29,7 @@ const Dashboard = () => {
   const [isAnalyzed, setIsAnalyzed] = useState(false);
   const [isAnalyzing, setIsAnalyzing] = useState(false);
   const [analysisResult, setAnalysisResult] = useState<AnalysisResult | null>(null);
+  const [showFullReading, setShowFullReading] = useState(false);
   const [showFeedback, setShowFeedback] = useState(false);
   const [lastSessionId, setLastSessionId] = useState<string | undefined>();
   const [showExitPoll, setShowExitPoll] = useState(false);
@@ -66,9 +68,6 @@ const Dashboard = () => {
         toast.success("Reading saved");
 
 
-        setTimeout(() => {
-          setShowFeedback(true);
-        }, 2000);
       } catch (error) {
         console.error("Failed to save session:", error);
         toast.error("Failed to save session");
@@ -80,6 +79,12 @@ const Dashboard = () => {
     setIsAnalyzing(true);
     setIsAnalyzed(false);
     setAnalysisResult(null);
+    setShowFullReading(false);
+  };
+
+  const handleOpenFullReading = () => {
+    setShowFullReading(true);
+    window.setTimeout(() => setShowFeedback(true), 2000);
   };
 
   if (loading) {
@@ -185,11 +190,15 @@ const Dashboard = () => {
 
             </div>
 
-            <RealAnalysisDashboard isAnalyzed={isAnalyzed} analysisResult={analysisResult} />
+            {isAnalyzed && analysisResult && !showFullReading ? (
+              <AnalysisReveal analysisResult={analysisResult} onOpenFullReading={handleOpenFullReading} />
+            ) : (
+              <RealAnalysisDashboard isAnalyzed={isAnalyzed} analysisResult={analysisResult} />
+            )}
           </div>
 
             {/* Post-analysis: Recommendations + Exit Poll + Share */}
-            {isAnalyzed && (
+            {isAnalyzed && showFullReading && (
               <>
                 <MoodRecommendations analysisResult={analysisResult} />
                 <div className="grid sm:grid-cols-2 gap-4 mt-4">
