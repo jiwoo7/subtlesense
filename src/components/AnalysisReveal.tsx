@@ -122,7 +122,7 @@ const AnalysisReveal = ({ analysisResult, onOpenFullReading }: AnalysisRevealPro
   };
 
   return (
-    <section className="relative mx-auto w-full max-w-4xl py-5 sm:py-8" aria-labelledby="analysis-reveal-title">
+    <section className="relative mx-auto w-full max-w-4xl pt-5 pb-24 sm:py-8" aria-labelledby="analysis-reveal-title">
       <motion.header
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
@@ -138,7 +138,7 @@ const AnalysisReveal = ({ analysisResult, onOpenFullReading }: AnalysisRevealPro
         </p>
       </motion.header>
 
-      <div className="mx-auto max-w-xl">
+      <div className="mx-auto w-[calc(100%-2rem)] max-w-xl">
         <div className="mb-3 flex items-center justify-between gap-4">
           <p className="eyebrow" aria-live="polite">
             0{activeStep + 1} <span className="text-border">/</span> 0{layers.length} · {activeLayer.name}
@@ -157,11 +157,12 @@ const AnalysisReveal = ({ analysisResult, onOpenFullReading }: AnalysisRevealPro
           {activeStep === 1 && isRevealed && (
             <motion.div
               aria-hidden="true"
-              className="pointer-events-none absolute -left-5 -right-5 top-[45%] z-0 h-20 rounded-[50%] border border-primary/40"
-              initial={{ opacity: 0, scale: 0.75, rotate: -18 }}
-              animate={{ opacity: 1, scale: 1, rotate: 342 }}
+              className="pointer-events-none absolute -left-5 -right-5 top-[45%] z-0 h-24 rounded-[50%] border border-primary/60"
+              initial={{ opacity: 0, scale: 0.75, rotateX: 60, rotateZ: -18 }}
+              animate={{ opacity: 1, scale: 1, rotateX: 60, rotateZ: 342 }}
               transition={{ duration: prefersReducedMotion ? 0 : 18, repeat: prefersReducedMotion ? 0 : Infinity, ease: "linear" }}
             >
+              <span className="absolute inset-x-5 -inset-y-2 rounded-[50%] border border-primary/25" />
               <motion.span
                 className="absolute right-[8%] top-[12%] h-2 w-2 rounded-full bg-primary"
                 animate={prefersReducedMotion ? undefined : { scale: [1, 1.4, 1] }}
