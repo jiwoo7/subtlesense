@@ -154,23 +154,6 @@ const AnalysisReveal = ({ analysisResult, onOpenFullReading }: AnalysisRevealPro
         </div>
 
         <div className="relative [perspective:1200px]">
-          {activeStep === 1 && isRevealed && (
-            <motion.div
-              aria-hidden="true"
-              className="pointer-events-none absolute -left-5 -right-5 top-[45%] z-0 h-24 rounded-[50%] border border-primary/60"
-              initial={{ opacity: 0, scale: 0.75, rotateX: 60, rotateZ: -18 }}
-              animate={{ opacity: 1, scale: 1, rotateX: 60, rotateZ: 342 }}
-              transition={{ duration: prefersReducedMotion ? 0 : 18, repeat: prefersReducedMotion ? 0 : Infinity, ease: "linear" }}
-            >
-              <span className="absolute inset-x-5 -inset-y-2 rounded-[50%] border border-primary/25" />
-              <motion.span
-                className="absolute right-[8%] top-[12%] h-2 w-2 rounded-full bg-primary"
-                animate={prefersReducedMotion ? undefined : { scale: [1, 1.4, 1] }}
-                transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}
-              />
-            </motion.div>
-          )}
-
           {activeStep === 2 && isRevealed && !prefersReducedMotion && (
             <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-20 overflow-hidden">
               <motion.span className="absolute left-[8%] top-[13%] h-1.5 w-1.5 rounded-full bg-primary/80" animate={{ opacity: [0, 1, 0], y: [8, -8, -18] }} transition={{ duration: 3.1, repeat: Infinity, delay: 0.2 }} />
@@ -189,9 +172,25 @@ const AnalysisReveal = ({ analysisResult, onOpenFullReading }: AnalysisRevealPro
               animate={{ opacity: 1, rotateY: 0, rotateZ: 0, y: 0, scale: 1 }}
               exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, rotateY: 75, y: -8, scale: 0.97 }}
               transition={{ duration: prefersReducedMotion ? 0 : 0.85, ease: [0.22, 1, 0.36, 1] }}
-              className="relative z-10 min-h-[25rem] overflow-hidden border border-primary/35 bg-card/95 p-6 sm:min-h-[24rem] sm:p-8"
+              className="relative z-10 min-h-[25rem] overflow-visible border border-primary/35 bg-card/95 p-6 sm:min-h-[24rem] sm:p-8"
               style={{ transformStyle: "preserve-3d" }}
             >
+              {activeStep === 1 && isRevealed && (
+                <motion.div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -left-[6%] -right-[6%] top-[42%] z-0 h-28 rounded-[50%] border border-primary/45 sm:-left-[12%] sm:-right-[12%]"
+                  initial={{ opacity: 0, scale: 0.75, rotateX: 60, rotateZ: -18 }}
+                  animate={{ opacity: 1, scale: 1, rotateX: 60, rotateZ: 342 }}
+                  transition={{ duration: prefersReducedMotion ? 0 : 18, repeat: prefersReducedMotion ? 0 : Infinity, ease: "linear" }}
+                >
+                  <span className="absolute inset-x-5 -inset-y-2 rounded-[50%] border border-primary/20" />
+                  <motion.span
+                    className="absolute right-[8%] top-[12%] h-2 w-2 rounded-full bg-primary"
+                    animate={prefersReducedMotion ? undefined : { scale: [1, 1.4, 1] }}
+                    transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}
+                  />
+                </motion.div>
+              )}
               <div className="pointer-events-none absolute inset-x-8 top-0 h-px bg-primary/50" />
               <div className="relative z-10 flex min-h-[22rem] flex-col sm:min-h-[22rem]">
                 <div className="flex items-start justify-between gap-4">
